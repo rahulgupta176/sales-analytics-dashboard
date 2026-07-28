@@ -1,0 +1,14 @@
+# Python runtime files
+__pycache__/
+*.py[cod]
+.venv/
+.packages/
+
+# Temporary datasets uploaded through the dashboard
+data/uploads/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

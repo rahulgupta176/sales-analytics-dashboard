@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalesScope | Sales Intelligence</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fixes.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" data-view="overview"><span class="brand-mark">S</span><span>SalesScope<small>INTELLIGENCE</small></span></a>
+    <p class="menu-label">WORKSPACE</p>
+    <nav aria-label="Dashboard navigation">
+      <button class="nav-link active" data-view="overview"><b>⌂</b> Overview</button>
+      <button class="nav-link" data-view="performance"><b>↗</b> Performance</button>
+      <button class="nav-link" data-view="forecast"><b>✦</b> Forecasting</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="dataset-icon">▦</div><div><strong id="sourceName">Superstore data</strong><span id="sourceCount">9,994 sales records</span></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div><p class="eyebrow" id="pageEyebrow">SALES INTELLIGENCE</p><h1 id="pageTitle">A clearer view of your business.</h1><p class="subtitle" id="pageSubtitle">Track revenue, understand performance, and plan your next move.</p></div><div class="live"><i></i> Data connected</div></header>
+    <section class="filters" aria-label="Dashboard filters"><div class="filter-title"><span>Refine your view</span><small>Filters update every section</small></div><label>Data source<select id="source"></select></label><label>Region<select id="region"><option>All</option></select></label><label>Category<select id="category"><option>All</option></select></label><label>Segment<select id="segment"><option>All</option></select></label><button id="reset" type="button">Reset</button><button id="uploadTrigger" class="upload-button" type="button">Upload CSV</button><input id="uploadFile" type="file" accept=".csv,text/csv" hidden></section>
+    <p class="source-note" id="sourceNote"></p>
+
+    <section class="view active" id="overview" aria-label="Overview">
+      <div class="hero-card"><div><p>GOOD TO SEE YOU</p><h2>Turn every order into a smarter decision.</h2><span>Explore the key figures, spot what is working, and use the forecast to plan ahead.</span><button class="hero-button" data-go="performance">View performance <b>→</b></button></div><div class="hero-orb"><span>₹</span><small>Sales insights<br>in one place</small></div></div>
+      <section class="kpis"><article class="kpi blue interactive-card" data-detail="sales"><span class="kpi-icon">↗</span><p>Total sales</p><strong id="sales">--</strong><small>Revenue across selected records</small><button class="card-link">Explore sales story →</button></article><article class="kpi green interactive-card" data-detail="profit"><span class="kpi-icon">◎</span><p>Total profit</p><strong id="profit">--</strong><small>Profit generated after costs</small><button class="card-link">Explore profitability →</button></article><article class="kpi purple interactive-card" data-detail="orders"><span class="kpi-icon">□</span><p>Customer orders</p><strong id="orders">--</strong><small>Unique orders processed</small><button class="card-link">Explore order mix →</button></article><article class="kpi orange interactive-card" data-detail="margin"><span class="kpi-icon">%</span><p>Profit margin</p><strong id="margin">--</strong><small>Profit as a share of sales</small><button class="card-link">Explore margin →</button></article></section>
+      <section class="overview-grid"><article class="panel focus-card"><div class="panel-head"><div><p class="section-tag">AT A GLANCE</p><h2>Revenue by region</h2><span>Find your highest-value market</span></div></div><div id="overviewRegions" class="bars bars-large"></div></article><article class="panel insight-card"><span class="spark">✦</span><p class="section-tag">NEXT STEP</p><h2>Ready to forecast?</h2><span>Compare models and see the next six months of estimated sales.</span><button class="text-button" data-go="forecast">Open forecasting →</button></article></section>
+      <section class="widget-grid"><article class="panel mini-widget"><p class="section-tag">MONTHLY PULSE</p><h2 id="pulseValue">--</h2><span id="pulseCaption">Loading recent sales movement...</span><div class="mini-bars" id="monthlyPulse"></div></article><article class="panel mini-widget"><p class="section-tag">CATEGORY MIX</p><h2>Revenue distribution</h2><span>Compare the contribution of each business category.</span><div class="category-dots" id="categoryMini"></div></article><article class="panel narrative-widget"><p class="section-tag">SMART INSIGHT</p><h2>Click any KPI card</h2><span>Open detailed explanations, key numbers, and a focused chart without leaving this page.</span><button class="text-button" data-detail-button="sales">Open an insight →</button></article></section>
+    </section>
+
+    <section class="view" id="performance" aria-label="Performance">
+      <div class="section-intro"><div><p class="section-tag">PERFORMANCE</p><h2>What is driving your sales?</h2><span>Follow the monthly trend and compare your strongest categories and regions.</span></div><button class="outline-button" data-go="forecast">View forecast →</button></div>
+      <section class="performance-grid"><article class="panel chart-panel"><div class="panel-head"><div><h2 id="trendTitle">Sales and profit trend</h2><span id="trendSubtitle">Monthly performance over time</span></div><div class="legend" id="trendLegend"><i class="sales-dot"></i>Sales <i class="profit-dot"></i>Profit</div></div><canvas id="trendChart"></canvas></article><article class="panel"><div class="panel-head"><div><h2>Sales by category</h2><span>Revenue contribution</span></div></div><div id="categoryChart" class="bars"></div></article><article class="panel"><div class="panel-head"><div><h2>Regional performance</h2><span>Sales by location</span></div></div><div id="regionChart" class="bars"></div></article></section>
+      <article class="panel products"><div class="panel-head"><div><h2>Top-performing products</h2><span>Highest revenue products in your selected view</span></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Sales</th><th>Profit</th></tr></thead><tbody id="productTable"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="forecast" aria-label="Forecasting">
+      <div class="section-intro"><div><p class="section-tag">FORECASTING</p><h2>Plan the next six months.</h2><span>Use the best-performing model to estimate future sales.</span></div><span class="model-badge" id="bestModel">Loading</span></div>
+      <section class="forecast-grid"><article class="panel forecast-card"><div class="panel-head"><div><h2>Sales forecast</h2><span id="forecastCaption">Preparing prediction...</span></div><span class="forecast-key"><i></i> Actual <i></i> Forecast</span></div><canvas id="forecastChart"></canvas></article><article class="panel model-card"><p class="section-tag">MODEL HEALTH</p><h2>Model comparison</h2><span>Lower RMSE means a more accurate forecast.</span><div id="modelMetrics" class="metrics"></div></article></section>
+    </section>
+  </main>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true"><section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close detail panel">×</button><p class="section-tag" id="modalTag">DETAIL VIEW</p><h2 id="modalTitle">Sales detail</h2><p class="modal-copy" id="modalCopy"></p><div class="modal-stat"><span id="modalLabel">Total sales</span><strong id="modalValue">--</strong></div><canvas id="modalChart" aria-label="Detail chart"></canvas><div class="modal-note" id="modalNote"></div></section></div>
+  <script src="app.js"></script>
+</body>
+</html>

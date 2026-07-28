@@ -1,0 +1,33 @@
+/* Usability fixes: keep the dashboard controls clear and easy to use. */
+.cursor-glow,
+.cursor-tail {
+  display: none !important;
+}
+
+@media (pointer: fine) {
+  body { cursor: auto !important; }
+  a, button, select, input, .interactive-card, .model-option { cursor: pointer !important; }
+}
+
+.model-option {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+
+.model-option:hover,
+.model-option:focus-visible {
+  border-color: #ff4d7d !important;
+  box-shadow: 0 0 0 3px rgba(255, 77, 125, .16);
+  outline: none;
+}
+
+.model-option small {
+  color: #ff9b7b;
+  font-size: .76rem;
+}

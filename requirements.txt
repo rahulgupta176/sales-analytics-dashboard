@@ -1,0 +1,7 @@
+# Versions are intentionally unpinned so pip selects wheels compatible with your Python version.
+fastapi
+uvicorn[standard]
+pandas
+scikit-learn
+# XGBoost is optional. The dashboard works with Linear Regression and Random Forest by default.
+python-multipart
