@@ -3,9 +3,11 @@ const compact = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFra
 const state = { source: 'superstore', region: 'All', category: 'All', segment: 'All' };
 const pages = { overview: ['SALES INTELLIGENCE', 'A clearer view of your business.', 'Track revenue, understand performance, and plan your next move.'], performance: ['PERFORMANCE WORKSPACE', 'See what is driving growth.', 'Explore monthly sales, category contribution, and regional performance.'], forecast: ['FORECASTING LAB', 'Plan with confidence.', 'Compare models and use data to estimate your next six months of sales.'] };
 let latestDash = null, latestForecast = null, selectedModel = null, sourceCatalog = [], loadVersion = 0;
+const API_BASE = ['localhost', '127.0.0.1'].includes(location.hostname) ? '' : 'https://salescope-api-4rd7.onrender.com';
+const apiUrl = path => `${API_BASE}${path}`;
 const rupee = value => `\u20B9${compact.format(value)}`;
 const format = value => money.format(value);
-async function getJSON(url) { const response = await fetch(url, { cache: 'no-store' }); if (!response.ok) throw new Error((await response.json()).detail || 'Unable to load data'); return response.json(); }
+async function getJSON(url) { const response = await fetch(apiUrl(url), { cache: 'no-store' }); if (!response.ok) throw new Error((await response.json()).detail || 'Unable to load data'); return response.json(); }
 function query() { const params = new URLSearchParams(); Object.entries(state).forEach(([key, value]) => { if (value !== 'All') params.set(key, value); }); return params.toString() ? `?${params}` : ''; }
 function setOptions(id, values) { const select = document.getElementById(id); select.innerHTML = '<option>All</option>'; values.forEach(value => select.add(new Option(value, value))); select.value = 'All'; }
 async function refreshFilters() { const data = await getJSON(`/api/filters?source=${encodeURIComponent(state.source)}`); setOptions('region', data.regions); setOptions('category', data.categories); setOptions('segment', data.segments); const source = sourceCatalog.find(item => item.id === state.source); document.getElementById('sourceName').textContent = `${source?.name || 'Selected'} data`; document.getElementById('sourceCount').textContent = 'Live dashboard source'; document.getElementById('sourceNote').textContent = data.source_note; }
@@ -95,7 +97,7 @@ async function start() {
     form.append('file', file);
     document.getElementById('uploadTrigger').textContent = 'Uploading...';
     try {
-      const response = await fetch('/api/upload', { method: 'POST', body: form, cache: 'no-store' });
+      const response = await fetch(apiUrl('/api/upload'), { method: 'POST', body: form, cache: 'no-store' });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || 'Upload failed');
       sourceCatalog = (await getJSON('/api/sources')).filter(item => item.available);
